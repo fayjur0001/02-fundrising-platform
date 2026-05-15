@@ -2,7 +2,7 @@
 'use client'
 
 import { useState } from 'react'
-import type { Campaign, Donation, Comment } from '@/lib/mockData'
+import type { Campaign, Comment } from '@/lib/mockData'
 import CampaignGallery    from '@/components/campaign/CampaignGallery'
 import CampaignHeader     from '@/components/campaign/CampaignHeader'
 import CampaignDetails    from '@/components/campaign/CampaignDetails'
@@ -18,7 +18,6 @@ type Tab = 'story' | 'updates' | 'comments'
 
 interface CampaignDetailClientProps {
   campaign:  Campaign
-  donations: Donation[]
   comments:  Comment[]
 }
 
@@ -30,7 +29,6 @@ const TABS: { key: Tab; label: string }[] = [
 
 export default function CampaignDetailClient({
   campaign,
-  donations,
   comments,
 }: CampaignDetailClientProps) {
   const [activeTab, setActiveTab] = useState<Tab>('story')
@@ -46,17 +44,17 @@ export default function CampaignDetailClient({
         <div className="w-full lg:w-[65%] flex flex-col gap-6">
 
           {/* Gallery */}
-          <CampaignGallery campaign={campaign} />
+          <CampaignGallery images={campaign.images} />
 
           {/* Header */}
           <CampaignHeader campaign={campaign} />
 
           {/* Sidebar — mobile only (shown between header and tabs) */}
           <div className="lg:hidden flex flex-col gap-5">
-            <CampaignSidebar  campaign={campaign}  donations={donations} />
-            <LiveStats        campaign={campaign} />
-            <ShareButton      campaign={campaign} />
-            <LiveDonationFeed donations={donations} />
+            <CampaignSidebar  campaign={campaign} />
+            <LiveStats />
+            <ShareButton      campaignTitle={campaign.title} />
+            <LiveDonationFeed />
           </div>
 
           {/* Tabs */}
@@ -87,7 +85,7 @@ export default function CampaignDetailClient({
                 <CampaignDetails campaign={campaign} />
               )}
               {activeTab === 'updates' && (
-                <CampaignUpdates campaign={campaign} />
+                <CampaignUpdates />
               )}
               {activeTab === 'comments' && (
                 <CommentSection campaignId={campaign.id} comments={comments} />
@@ -96,16 +94,16 @@ export default function CampaignDetailClient({
           </div>
 
           {/* Reaction bar */}
-          <ReactionBar campaign={campaign} />
+          <ReactionBar />
         </div>
 
         {/* ── RIGHT COLUMN (35%) — desktop only, sticky ─────── */}
         <div className="hidden lg:flex w-full lg:w-[35%] flex-col gap-5">
           <div className="sticky top-24 flex flex-col gap-5">
-            <CampaignSidebar  campaign={campaign}  donations={donations} />
-            <LiveStats        campaign={campaign} />
-            <ShareButton      campaign={campaign} />
-            <LiveDonationFeed donations={donations} />
+            <CampaignSidebar  campaign={campaign} />
+            <LiveStats />
+            <ShareButton      campaignTitle={campaign.title} />
+            <LiveDonationFeed />
           </div>
         </div>
 

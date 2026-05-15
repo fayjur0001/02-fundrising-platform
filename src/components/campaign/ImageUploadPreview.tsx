@@ -10,13 +10,23 @@ const MOCK_IMAGES = [
   'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=400',
 ]
 
-export default function ImageUploadPreview() {
-  const [images, setImages] = useState<string[]>(MOCK_IMAGES)
+interface ImageUploadPreviewProps {
+  images?: string[]
+  onChange?: (images: string[]) => void
+}
+
+export default function ImageUploadPreview({
+  images: propImages,
+  onChange,
+}: ImageUploadPreviewProps) {
+  const [images, setImages] = useState<string[]>(propImages ?? MOCK_IMAGES)
   const [isDragging, setIsDragging] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
 
   function handleRemove(index: number) {
-    setImages((prev) => prev.filter((_, i) => i !== index))
+    const updated = images.filter((_, i) => i !== index)
+    setImages(updated)
+    onChange?.(updated)
   }
 
   function handleDragOver(e: React.DragEvent) {

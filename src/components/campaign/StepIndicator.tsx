@@ -5,7 +5,6 @@ import { Check } from 'lucide-react'
 interface StepIndicatorProps {
   currentStep: number
   steps: string[]
-  totalSteps: number
 }
 
 export default function StepIndicator({ currentStep, steps }: StepIndicatorProps) {

@@ -10,7 +10,7 @@ import Select from '@/components/ui/select'
 interface CampaignFormProps {
   step: 1 | 2 | 3
   formData: Partial<Campaign>
-  onFormChange: (data: Partial<Campaign>) => void
+  onChange: (data: Partial<Campaign>) => void
 }
 
 const CATEGORIES = [
@@ -22,9 +22,9 @@ const CATEGORIES = [
   { label: 'Community', value: 'Community' },
 ]
 
-export default function CampaignForm({ step, formData, onFormChange }: CampaignFormProps) {
+export default function CampaignForm({ step, formData, onChange }: CampaignFormProps) {
   function handleChange(field: keyof Campaign, value: string | number) {
-    onFormChange({ ...formData, [field]: value })
+    onChange({ ...formData, [field]: value })
   }
 
   if (step === 1) {

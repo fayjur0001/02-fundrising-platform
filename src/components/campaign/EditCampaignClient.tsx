@@ -14,11 +14,7 @@ interface EditCampaignClientProps {
   campaign: Campaign
 }
 
-const STEPS = [
-  { label: 'Basic Info'          },
-  { label: 'Story & Beneficiary' },
-  { label: 'Media & Preview'     },
-]
+const STEPS = ['Basic Info', 'Story & Beneficiary', 'Media & Preview']
 
 export default function EditCampaignClient({ campaign }: EditCampaignClientProps) {
   const router = useRouter()

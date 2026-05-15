@@ -10,11 +10,7 @@ import ImageUploadPreview from '@/components/campaign/ImageUploadPreview'
 import type { Campaign } from '@/lib/mockData'
 import { CheckCircle } from 'lucide-react'
 
-const STEPS = [
-  { label: 'Basic Info'          },
-  { label: 'Story & Beneficiary' },
-  { label: 'Media & Preview'     },
-]
+const STEPS = ['Basic Info', 'Story & Beneficiary', 'Media & Preview']
 
 export default function CreateCampaignPage() {
   const router = useRouter()

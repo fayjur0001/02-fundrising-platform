@@ -7,7 +7,11 @@ import { mockNotifications } from '@/lib/mockData'
 import type { Notification } from '@/lib/mockData'
 import NotificationDropdown from '@/components/notification/NotificationDropdown'
 
-export default function NotificationBell() {
+interface NotificationBellProps {
+  userId?: string
+}
+
+export default function NotificationBell({ userId }: NotificationBellProps) {
   const [open, setOpen] = useState(false)
   const [notifications, setNotifications] = useState<Notification[]>(mockNotifications)
 

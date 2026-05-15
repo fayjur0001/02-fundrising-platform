@@ -42,7 +42,7 @@ export default function Footer() {
             </p>
             <div className="flex items-center gap-3 mt-5">
               {socials.map(({ icon: Icon, href, label }) => (
-                
+                <a
                   key={label}
                   href={href}
                   target="_blank"
