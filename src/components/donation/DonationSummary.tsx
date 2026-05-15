@@ -1,9 +1,11 @@
 // src/components/donation/DonationSummary.tsx
-import type { Donation } from '@/lib/mockData'
 import { formatBDT } from '@/lib/utils'
 
 interface DonationSummaryProps {
-  donations: Donation[]
+  totalRaised: number
+  totalDonors: number
+  averageDonation: number
+  completedCount: number
 }
 
 interface StatCard {
@@ -13,19 +15,16 @@ interface StatCard {
   accent: string
 }
 
-export default function DonationSummary({ donations }: DonationSummaryProps) {
-  const completed = donations.filter((d) => d.status === 'completed')
-  const refunded  = donations.filter((d) => d.status === 'refunded')
-
-  const totalDonated   = completed.reduce((sum, d) => sum + d.amount, 0)
-  const count          = donations.length
-  const averageDonation = count > 0 ? Math.round(donations.reduce((sum, d) => sum + d.amount, 0) / count) : 0
-  const refundedCount  = refunded.length
-
+export default function DonationSummary({
+  totalRaised,
+  totalDonors,
+  averageDonation,
+  completedCount,
+}: DonationSummaryProps) {
   const stats: StatCard[] = [
     {
-      label: 'Total Donated',
-      value: formatBDT(totalDonated),
+      label: 'Total Raised',
+      value: formatBDT(totalRaised),
       accent: 'text-emerald-600',
       icon: (
         <svg className="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -34,8 +33,8 @@ export default function DonationSummary({ donations }: DonationSummaryProps) {
       ),
     },
     {
-      label: 'No. of Donations',
-      value: count.toString(),
+      label: 'Total Donors',
+      value: totalDonors.toString(),
       accent: 'text-slate-800',
       icon: (
         <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -45,7 +44,7 @@ export default function DonationSummary({ donations }: DonationSummaryProps) {
     },
     {
       label: 'Average Donation',
-      value: formatBDT(averageDonation),
+      value: formatBDT(Math.round(averageDonation)),
       accent: 'text-purple-600',
       icon: (
         <svg className="w-5 h-5 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -54,12 +53,12 @@ export default function DonationSummary({ donations }: DonationSummaryProps) {
       ),
     },
     {
-      label: 'Refunded',
-      value: refundedCount.toString(),
-      accent: refundedCount > 0 ? 'text-red-600' : 'text-slate-800',
+      label: 'Completed',
+      value: completedCount.toString(),
+      accent: 'text-emerald-700',
       icon: (
-        <svg className="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
+        <svg className="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
       ),
     },
